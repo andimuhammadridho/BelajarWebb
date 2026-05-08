@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio Digital Ridho</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial;
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+    scroll-behavior:smooth;
+}
+
+/* ⭐ BINTANG */
+.stars{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:white;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{transform:translateY(-100px);}
+    to{transform:translateY(100vh);}
+}
+
+/* NAVBAR */
+nav{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:rgba(15,23,42,0.85);
+    backdrop-filter:blur(10px);
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    padding:12px;
+    z-index:10;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    padding:8px 12px;
+    border-radius:8px;
+    transition:0.3s;
+}
+
+nav a:hover{
+    background:#38bdf8;
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:900px;
+    margin:auto;
+    padding-top:80px;
+}
+
+/* CARD */
+.card{
+    background:rgba(255,255,255,0.08);
+    border-radius:20px;
+    padding:25px;
+    margin-top:25px;
+    backdrop-filter:blur(10px);
+}
+
+/* PROFILE */
+.profile{
+    text-align:center;
+}
+
+.profile img{
+    width:150px;
+    height:150px;
+    border-radius:50%;
+    border:4px solid #38bdf8;
+}
+
+h1{
+    color:#38bdf8;
+}
+
+/* TYPE EFFECT */
+.typing{
+    border-right:2px solid white;
+    white-space:nowrap;
+    overflow:hidden;
+    width:0;
+    animation:typing 4s steps(50,end) forwards;
+}
+
+@keyframes typing{
+    from{width:0;}
+    to{width:100%;}
+}
+
+h2{
+    color:#38bdf8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ⭐ BINTANG -->
+<div class="stars" id="stars"></div>
+
+<!-- NAVBAR (SUDAH DIHAPUS DIRI SAYA) -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#biodata">Biodata</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#prinsip">Prinsip</a>
+    <a href="#karya">Karya</a>
+    <a href="#motivasi">Motivasi</a>
+</nav>
+
+<div class="container">
+
+    <!-- HOME -->
+    <div class="card profile" id="home">
+        <img src="ridho.jpg" alt="Foto Profil">
+
+        <h1 id="nama"></h1>
+
+        <p>Siswa Teknik Komputer dan Jaringan</p>
+    </div>
+
+    <!-- BIODATA -->
+    <div class="card" id="biodata">
+        <h2>📌 Biodata</h2>
+
+        <p><b>Nama :</b> ANDI MUH. RIDHO SYAMSUDDIN</p>
+        <p><b>Umur :</b> 16 Tahun</p>
+        <p><b>Tempat Tanggal Lahir :</b> Makassar, 24 Agustus 2009</p>
+        <p><b>Kelas :</b> X TKJ 2</p>
+        <p><b>Asal Sekolah :</b> SMKN 10 MAKASSAR</p>
+        <p><b>Alamat Rumah :</b> Jl. Pelita Raya 4</p>
+    </div>
+
+    <!-- TENTANG -->
+    <div class="card" id="tentang">
+        <h2>👨‍💻 Tentang Saya</h2>
+
+        <p>
+            Halo! Saya ANDI MUH. RIDHO SYAMSUDDIN,
+            seorang siswa dari jurusan Teknik Komputer dan Jaringan
+            di SMKN 10 Makassar. Saya memiliki minat di bidang teknologi,
+            komputer, jaringan, dan desain web.
+        </p>
+    </div>
+
+    <!-- PRINSIP -->
+    <div class="card" id="prinsip">
+        <h2>💡 Prinsip Hidup</h2>
+
+        <p>
+            “Saya percaya bahwa kesuksesan datang dari usaha, disiplin, dan doa.
+            Tidak ada hasil yang mengkhianati proses.”
+        </p>
+    </div>
+
+    <!-- HASIL KARYA -->
+    <div class="card" id="karya">
+        <h2>🏆 Hasil Karya</h2>
+
+        <p>✔ Membuat Kalkulator</p>
+        <img src="https://cdn-icons-png.flaticon.com/512/2099/2099058.png" width="80">
+
+        <p>✔ Gambar AI</p>
+        <img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png" width="80">
+    </div>
+
+    <!-- MOTIVASI -->
+    <div class="card" id="motivasi">
+        <h2>🔥 Motivasi Hidup</h2>
+
+        <p>
+            “Kesuksesan tidak datang dari zona nyaman.
+            Terus belajar dan jangan menyerah.”
+        </p>
+    </div>
+
+</div>
+
+<script>
+
+// typing nama
+let text="ANDI MUH. RIDHO SYAMSUDDIN";
+let i=0;
+
+function typing(){
+    if(i<text.length){
+        document.getElementById("nama").innerHTML+=text.charAt(i);
+        i++;
+        setTimeout(typing,100);
+    }
+}
+typing();
+
+// bintang
+for(let i=0;i<80;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.left=Math.random()*100+"%";
+    star.style.top=Math.random()*100+"%";
+    star.style.animationDuration=(Math.random()*5+3)+"s";
+    document.getElementById("stars").appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
